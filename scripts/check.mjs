@@ -1,23 +1,13 @@
 import assert from "node:assert/strict";
 import { once } from "node:events";
-import { readdirSync, rmSync } from "node:fs";
-import { createRequire } from "node:module";
+import { readFileSync, existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
-import { spawn, spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import { setTimeout as delay } from "node:timers/promises";
-import { build, nextCli, project } from "./build.mjs";
+import { buildLocation, nextCli } from "./build.mjs";
 
-const require = createRequire(import.meta.url);
-function run(args) {
-  const result = spawnSync(process.execPath, args, { cwd: project, stdio: "inherit" });
-  if (result.error || result.status !== 0) throw result.error || new Error(`Check exited ${result.status}`);
-}
-
-run([require.resolve("typescript/bin/tsc"), "--noEmit"]);
-const tests = readdirSync(join(project, "tests")).filter((name) => name.endsWith(".test.mjs"));
-assert.ok(tests.length, "No tests found");
-run(["--test", "--test-isolation=none", ...tests.map((name) => join("tests", name))]);
-const output = build();
+const output = readFileSync(buildLocation(), "utf8");
+assert.ok(existsSync(join(output, ".next/BUILD_ID")), "Production build missing");
 const server = spawn(process.execPath, [nextCli, "start", "--hostname", "127.0.0.1", "--port", "0"], {
   cwd: output, env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" },
 });

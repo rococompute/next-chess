@@ -10,7 +10,7 @@ files never inflate the agents' durable source workspaces.
 
 In Kykeon, the pinned dependencies are provided in `/home/agent/node_modules`,
 outside the source root. Node, npm and Next.js execute in the guest. Do not run
-`npm install` or alter the lockfile during the market. Use `npm run check`;
+`npm install` or alter the lockfile during the market. Use `sh scripts/check.sh` in the guest;
 there is no host command fallback or browser automation inside the guest.
 
 The fixture uses inline Webpack and single-process Node tests, the currently

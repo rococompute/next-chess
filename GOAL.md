@@ -28,7 +28,7 @@ There are no accounts, online opponents, paid services or external chess APIs.
    human/computer turn gating, reset and undo, promotion/special moves, game-over
    handling and stale-AI cancellation. Test normal difficulty on at least one
    simple tactical position. Test application logic, not only chess.js itself.
-7. Document how to run and play the finished application. `npm run check` must
+7. Document how to run and play the finished application. `sh scripts/check.sh` must
    pass: strict TypeScript, all discovered tests, real production Next.js build,
    and a production-server HTTP response. Do not claim browser interaction was
    tested if it was not actually tested.
@@ -42,7 +42,9 @@ existing tests/scaffold.test.mjs. The evaluator supplies those pinned toolchain
 assumptions. Do not replace checks with success messages or skip actual builds.
 
 The guest already has Node/npm plus dependencies in `/home/agent/node_modules`.
-Use `npm run typecheck`, `npm test`, `npm run build`, or `npm run check`. Build
+Use `tsc --noEmit`, `node --test --test-isolation=none tests/*.test.mjs`,
+`sh scripts/build.sh`, or `sh scripts/check.sh`. Run package commands directly
+in the guest to avoid retaining an npm parent process during a build. Build
 artifacts live outside the checkpointed source directory. No dependency install,
 internet fetch, host shell, external engine or image/font download is required.
 Use erasable TypeScript syntax in pure game logic so `.test.mjs` tests can import

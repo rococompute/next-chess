@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --webpack --hostname 127.0.0.1",
-    "build": "node scripts/build.mjs",
+    "build": "sh scripts/build.sh",
     "typecheck": "tsc --noEmit",
     "test": "node --test --test-isolation=none tests/*.test.mjs",
-    "check": "node scripts/check.mjs"
+    "check": "sh scripts/check.sh"
   },
   "dependencies": {
     "chess.js": "1.4.0",
