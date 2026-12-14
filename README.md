@@ -1,6 +1,6 @@
-# Single-player Chess — Pantheon example
+# Single-player Chess — Market example
 
-This is the seed for a Pantheon market. The scaffold builds; the agents must
+This is the seed for a market. The scaffold builds; the agents must
 implement the playable chess application described in GOAL.md.
 
 On a normal development machine: `npm ci`, then `npm run dev`.
